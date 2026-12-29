@@ -3,6 +3,7 @@
   import { APP_VIEWS, href, navigate, router, type ViewId } from '../lib/router.svelte';
   import { effectiveTheme, ui } from '../lib/state.svelte';
   import AppSwitcher from './AppSwitcher.svelte';
+  import LanguageToggle from '../i18n/LanguageToggle.svelte';
   import Icon, { type IconName } from './Icon.svelte';
   import Logo from './Logo.svelte';
   import Segmented from './Segmented.svelte';
@@ -149,6 +150,7 @@
     <div class="me">
       <span class="email truncate" title={ui.status?.identity?.email}>{ui.status?.identity?.email ?? ''}</span>
       {#if ui.status?.dev}<span class="dev" title="Local development mode with demo data">dev</span>{/if}
+      <LanguageToggle />
       <button class="btn ghost icon theme" onclick={toggleTheme} aria-label="Switch to {theme === 'dark' ? 'light' : 'dark'} theme" title="Switch to {theme === 'dark' ? 'light' : 'dark'} theme">
         <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={15} />
       </button>
@@ -170,6 +172,7 @@
   <header class="topbar">
     <a href={href('overview')} aria-label="Searchkeep overview"><Logo size={22} /></a>
     <span class="spacer"></span>
+    <LanguageToggle />
     <button class="btn ghost icon" onclick={toggleTheme} aria-label="Switch to {theme === 'dark' ? 'light' : 'dark'} theme">
       <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
     </button>

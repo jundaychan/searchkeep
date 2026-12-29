@@ -2,6 +2,7 @@
   // Preferences kept in this browser, and who is signed in.
   import Card from '../../components/Card.svelte';
   import Segmented from '../../components/Segmented.svelte';
+  import LanguageToggle from '../../i18n/LanguageToggle.svelte';
   import { ui, type ThemePref } from '../../lib/state.svelte';
 </script>
 
@@ -21,6 +22,13 @@
         ]}
         value={ui.theme}
         onchange={(v: ThemePref) => ui.setTheme(v)} />
+    </div>
+    <div class="pref">
+      <div>
+        <span class="name">Language</span>
+        <span class="hint">Switch the dashboard interface between English and Simplified Chinese.</span>
+      </div>
+      <LanguageToggle variant="segmented" />
     </div>
     <div class="pref">
       <div>
